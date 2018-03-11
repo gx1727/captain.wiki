@@ -43,7 +43,8 @@ class UserModel extends Model
 不论是在控制器、模型或是在library中，都可以调用其它 `model`、`library` 和 `helper`,方法如下：
 ```
 $this->model('\captain\system\UserModel', 'userMod', 'system');
-**\captain\system\UserModel**:类名，带命名空间
-**userMod**：别名
-**system**：Model所在模块
 ```
+**\captain\system\UserModel**:类名，带命名空间  
+**userMod**：别名  
+**system**：Model所在模块  
+
