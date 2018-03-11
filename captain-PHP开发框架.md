@@ -45,6 +45,15 @@ class UserModel extends Model
 $this->model('\captain\system\UserModel', 'userMod', 'system');
 ```
 **\captain\system\UserModel**:类名，带命名空间  
-**userMod**：别名  
-**system**：Model所在模块  
+**userMod**：别名 可不传  
+**system**：Model所在模块  可不传   
+然后就可以使用`$this->userMod`了 
+> 如果第一个参数，只使用类名而不来命名空间，则使用当前的命名空间   
+> 如果第二个参数，将直接用类名为对象名    
+> 如果第三个参数，将默认使用当然的的模块名  
 
+如：
+```
+$this->model('UserModel');
+$this->UserModel...  
+```
