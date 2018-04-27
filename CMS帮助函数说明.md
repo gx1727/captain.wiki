@@ -53,5 +53,18 @@ $flag 传入了`recommend` 和 `top`,用了 `&`(与) 计算， 即获取 `推荐
 如： `get_articles(5, ''， '', 'recommend&top|cover')`   
 $flag 传入了`recommend` `top` 和 `cover`, 同时用了 `&`(与) 和 `|`(或) 计算， 这是一个组合计算，系统的处理顺序是先计算 `|`(或)  再计算 `&`(与)。文章必须有 `推荐` 标志,而且同时有 `置顶` 或 `封面`中的至少一种标志，即获取 `推荐` 并且 （`置顶` 或 `封面`) 的 5 篇文章，
 
+栏目参数 和 TAG参数，都具有 组合传值 的特性，可能自由组合，获到文章数据
+
+## 数组拆分
+函数名: ```sub_articles```   
+1. $articles：需要拆分的源文章列表  
+2. $start：拆分的起始位置
+3. $length： 拆分的长度
 
 
+如： 
+```
+$articles = get_articles(5, 'news');
+$sub_articles = sub_articles($articles, 3, 2);
+```   
+$articles为文章列表源，一般用get_articles获到，   $start传入 `3`，即从第三个位置开始，$length传入 `2`，即拆出两篇文章。所以合起来就是：获到`news`是最新的5篇文章，并拆出第3 、第4篇文章放入$sub_articles变量中
