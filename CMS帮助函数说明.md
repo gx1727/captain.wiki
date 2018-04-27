@@ -10,7 +10,10 @@
     > top : 置顶  
     > cover : 封面  
     > special : 特殊  
-5. $mode：文章内容规模
+5. $mode：文章内容规模 只能设置为： `0` `1` 或 `2` 默认为:2 可不传值   
+    > 0: 简单数据  
+    > 1: 简单数据 + TAG  
+    > 2: 详细数据 
 6. $orderby： 排序方法  只能设置为： `new` 或 `hot` 默认为:new 可不传值  
     > new : 最新  
     > hot : 最热  
@@ -20,4 +23,35 @@
 
 如：
 
-`get_article('', 'news', '', '',)`
+`get_article('', 'news')`  
+只在第二个参数中传入`news`, 即获取 `news`栏目中的最新的一篇文章  
+
+`get_article('', ''， 'show')`  
+只在第三个参数中传入`show`, 即获取TAG名为 `show`的最新的一篇文章  
+
+`get_article('', 'news'， '', 'recommend')`  
+在第二个参数中传入`news`,同时第四个参数中传入`recommend`, 即获取 `news`栏目中的最新的一篇 **推荐** 文章 
+
+## 获到文章列表
+函数名: ```get_articles```   
+参数说明：
+1. $count：获到的文章数  
+除了第一个参数，其它参数与函数：`get_article` 一样，不再重复说明  
+
+## 高级使用
+参数2、参数3 和参数4可能使用组合传值，组合的方式分为: `&`(与) `|`(或) 两种 
+以下用参数4 $flag： 文章标志举例：  
+如： `get_articles(5, ''， '', 'recommend')`   
+$flag 只传入一个`recommend`， 即获取 `推荐` 的 5 篇文章   
+
+如： `get_articles(5, ''， '', 'recommend|top')`   
+$flag 传入了`recommend` 和 `top`,用了 `|`(或) 计算， 即获取 `推荐` 或者 `置顶` 的 5 篇文章   
+
+如： `get_articles(5, ''， '', 'recommend&top')`   
+$flag 传入了`recommend` 和 `top`,用了 `&`(与) 计算， 即获取 `推荐` 并且 `置顶` 的 5 篇文章  
+
+如： `get_articles(5, ''， '', 'recommend&top|cover')`   
+$flag 传入了`recommend` `top` 和 `cover`, 同时用了 `&`(与) 和 `|`(或) 计算， 这是一个组合计算，系统的处理顺序是先计算 `|`(或)  再计算 `&`(与)。文章必须有 `推荐` 标志,而且同时有 `置顶` 或 `封面`中的至少一种标志，即获取 `推荐` 并且 （`置顶` 或 `封面`) 的 5 篇文章，
+
+
+
