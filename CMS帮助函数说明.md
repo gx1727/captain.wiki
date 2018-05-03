@@ -76,6 +76,15 @@ $specials = get_specials(2, 'top');
 ```   
 获取最先的两个置顶专题
 
+返回数据：
+    > s_id: 专题ID
+    > code: 专题名称，可组成url
+    > title: 专题标题  
+    > img: 专题图片    
+    > abstract: 专题介绍
+    > content: 专题内容
+    > s_extended: 扩展信息  
+
 ## 数组拆分
 函数名: ```sub_articles```   
 1. $articles：需要拆分的源文章列表  
