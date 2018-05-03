@@ -98,3 +98,17 @@ $articles = get_articles(5, 'news');
 $sub_articles = sub_articles($articles, 3, 2);
 ```   
 $articles为文章列表源，一般用get_articles获到，   $start传入 `3`，即从第三个位置开始，$length传入 `2`，即拆出两篇文章。所以合起来就是：获到`news`是最新的5篇文章，并拆出第3 、第4篇文章放入$sub_articles变量中
+
+
+## 数组过滤
+函数名: ```filter_articles```   
+1. $articles：源文章列表  
+2. $filter：要过滤的文章列表 或 单篇文章
+3. $length： 需要的长度  
+
+如： 
+```
+$yczn_recommends_articles = get_articles(2, 'yczn', '', 'recommend'); // 需求 yczn 中推荐的2篇文章
+$yczn_articles = get_articles(7, 'yczn'); // 需求 yczn 中7篇文章
+$yczn = filter_articles($yczn_articles, $yczn_recommends_articles, 5); // 从$yczn_articles中过滤掉$yczn_recommends_articles，并返回指定长度的文章列表
+```   
