@@ -55,6 +55,27 @@ $flag 传入了`recommend` `top` 和 `cover`, 同时用了 `&`(与) 和 `|`(或)
 
 栏目参数 和 TAG参数，都具有 组合传值 的特性，可能自由组合，获到文章数据
 
+
+## 获到专题
+函数名: ```get_specials```   
+1. $count：获到的专题数  
+2. $flag：专题标志 只能设置为： `recommend` `top` `cover` 或 `special` 默认为空 可不传值
+    > recommend : 推荐  
+    > top : 置顶  
+    > cover : 封面  
+    > special : 特殊  
+  
+如： 
+```
+$specials = get_specials(2);  
+```   
+获取最先的两个专题
+
+```   
+$specials = get_specials(2, 'top');
+```   
+获取最先的两个置顶专题
+
 ## 数组拆分
 函数名: ```sub_articles```   
 1. $articles：需要拆分的源文章列表  
